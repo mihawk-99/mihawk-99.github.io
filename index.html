@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mihawk — Independent Developer</title>
+    <meta
+      name="description"
+      content="Independent work in console homebrew, emulation, and graphics. Explore MihawkOS, RetroArch for PS5, Mariachii, PS5 Vulkan, MihawkGen, and MiFTP."
+    />
+    <meta name="theme-color" content="#020613" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/lake.webp" as="image" />
+    <link
+      rel="preload"
+      href="assets/fonts/Newsreader-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="snapshot.js"></script>
+    <script defer src="portfolio.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.22.7-3.9-1.36-3.9-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.57-.29-5.28-1.28-5.28-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.07.74.81 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"
+        />
+      </symbol>
+      <symbol id="twitter" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M18.9 2H22l-7.68 8.78L23.4 22h-7.12l-5.57-7.25L4.35 22h-3.1l8.02-9.17L.6 2h7.3l5.03 6.65zm-1.08 18.1h1.85L6.88 3.8H4.9z"
+        />
+      </symbol>
+      <symbol id="heart" viewBox="0 0 24 24">
+        <path
+          d="M20.8 5.7a5.7 5.7 0 0 0-8.1 0l-.7.7-.7-.7a5.7 5.7 0 0 0-8.1 8.1l8.8 8 8.8-8a5.7 5.7 0 0 0 0-8.1Z"
+        />
+      </symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></symbol>
+      <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M5.7 4.4c0-1.4 1-1.9 2.2-1.2l12 7.6c1 .6 1 1.8 0 2.4l-12 7.6c-1.2.7-2.2.2-2.2-1.2Z"
+        />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path
+          d="m12 2 3.1 6.55 7.15.98-5.22 5.12 1.26 7.1L12 18.3l-6.3 3.45 1.27-7.1-5.22-5.12 7.15-.98Z"
+        />
+      </symbol>
+      <symbol id="tag" viewBox="0 0 24 24">
+        <path d="M3 3h9l10 10-9 9L3 12Z" />
+        <circle cx="8" cy="8" r="1.15" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="3" />
+        <path d="m3 6 9 7 9-7" />
+      </symbol>
+    </svg>
+    <a href="#content" class="skip">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"
+          ><img src="assets/mark.svg" alt="" width="40" height="34" />Mihawk</a
+        >
+        <nav id="navigation" aria-label="Main">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#releases">Releases</a>
+          <a href="#about">About</a>
+        </nav>
+        <div class="out">
+          <a href="https://github.com/mihawk-99" aria-label="Mihawk on GitHub"
+            ><svg aria-hidden="true"><use href="#github" /></svg
+          ></a>
+          <a href="https://x.com/Mihawk9_9" aria-label="Mihawk on X"
+            ><svg aria-hidden="true"><use href="#twitter" /></svg
+          ></a>
+          <a class="support" href="https://buymeacoffee.com/mihawk99"
+            ><svg aria-hidden="true"><use href="#heart" /></svg>Support</a
+          >
+        </div>
+        <button class="menu" aria-label="Open menu" aria-controls="navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <main id="content">
+      <section id="home" aria-labelledby="intro">
+        <div class="sky" aria-hidden="true"><canvas id="sparks"></canvas></div>
+        <div class="wrap hero">
+          <div class="copy">
+            <div class="eyebrow">Independent developer</div>
+            <h1 id="intro">Mihawk</h1>
+            <p>
+              What something was designed to be<br />
+              should never limit <em>what it can become.</em>
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="#projects"
+                >Explore projects <svg aria-hidden="true"><use href="#down" /></svg
+              ></a>
+              <button
+                class="btn watch"
+                aria-label="Play The Last Light animation"
+                aria-haspopup="dialog"
+              >
+                <svg aria-hidden="true"><use href="#play" /></svg>The Last Light
+              </button>
+            </div>
+          </div>
+          <button class="motion" aria-label="Pause ambient motion" title="Pause ambient motion">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M8 5v14M16 5v14" stroke-width="3" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <section class="wrap block projects" id="projects" aria-labelledby="featured">
+        <div class="section-head">
+          <h2 id="featured">Featured projects</h2>
+          <a class="text-link" href="https://github.com/mihawk-99?tab=repositories"
+            >All repositories <svg aria-hidden="true"><use href="#ne" /></svg
+          ></a>
+        </div>
+        <div class="grid" id="cards"></div>
+        <noscript
+          ><p>
+            Explore
+            <a href="https://github.com/mihawk-99?tab=repositories"
+              >Mihawk’s projects and releases on GitHub</a
+            >.
+          </p></noscript
+        >
+      </section>
+      <section class="wrap block" id="releases" aria-labelledby="latest">
+        <div class="section-head">
+          <h2 id="latest">Latest releases</h2>
+          <button class="text-link" id="refresh">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M21 4v6h-6M3 20v-6h6M4 9a8.5 8.5 0 0 1 15-3l2 4M3 14l2 4a8.5 8.5 0 0 0 15-3"
+              /></svg
+            >Refresh
+          </button>
+        </div>
+        <p class="status" role="status" id="status"></p>
+        <div id="feed"></div>
+      </section>
+      <section id="about" class="block" aria-labelledby="about-title">
+        <div class="wrap">
+          <h2 id="about-title">About me</h2>
+          <p>
+            I’m Mihawk, an independent developer in Canada. I build emulators, graphics drivers, and
+            console homebrew to give people more control over the hardware they own.
+          </p>
+          <p>
+            I’m happiest close to the metal, figuring out how to draw a frame, run an old game, or give a
+            console a second life.
+          </p>
+          <div class="contact">
+            <a class="text-link" href="mailto:mihawkdev99@gmail.com"
+              ><svg aria-hidden="true"><use href="#mail" /></svg>mihawkdev99@gmail.com</a
+            ><a class="text-link" href="https://x.com/Mihawk9_9"
+              ><svg aria-hidden="true"><use href="#twitter" /></svg>@Mihawk9_9</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <span>© <span id="year"></span> Mihawk</span>
+        <a href="#home" class="text-link"
+          >Back to top <svg aria-hidden="true"><use href="#down" /></svg
+        ></a>
+      </div>
+    </footer>
+    <dialog id="detail" aria-labelledby="project-title">
+      <button class="dismiss" aria-label="Close project">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <div id="project-info"></div>
+    </dialog>
+    <dialog id="cinema" aria-labelledby="film-title">
+      <button class="dismiss" aria-label="Close animation">
+        <svg aria-hidden="true"><use href="#close" /></svg>
+      </button>
+      <video
+        src="assets/the-last-light.mp4"
+        muted
+        playsinline
+        loop
+        controls
+        preload="none"
+        aria-describedby="story"
+      ></video>
+      <div class="film-caption">
+        <h2 id="film-title">The Last Light</h2>
+        <p id="story">One golden butterfly brings a fading swarm back to life.</p>
+      </div>
+    </dialog>
+  </body>
+</html>
