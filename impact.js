@@ -120,8 +120,11 @@
     section.scrollIntoView({block:'start',behavior:'instant'});
   });
 
-  async function load(url, fallback) {
-    const response = await fetch(url, {credentials:'omit', referrerPolicy:'no-referrer'});
+  async function load(url, fallback, headers = {}) {
+    const response = await fetch(url, {
+      credentials:'omit', referrerPolicy:'no-referrer', headers,
+      signal: AbortSignal.timeout(12000),
+    });
     if (!response.ok) throw Error('Metrics unavailable');
     const result = await response.json();
     if (!result.community?.length || !result.projects?.length || !result.downloads?.length) throw Error('Empty metrics');
@@ -139,8 +142,11 @@
       if (Object.hasOwn(fields, location.hash)) section.scrollIntoView({block:'start',behavior:'instant'});
     }, {once:true});
   }
-  const live = 'https://raw.githubusercontent.com/mihawk-99/mihawk-99/main/metrics.json?v=3';
-  Promise.any([load('metrics.json?v=3', true), load(live, false)]).catch(() => {
+  const repo = 'mihawk-99/mihawk-99';
+  const current = load('https://api.github.com/repos/' + repo + '/contents/metrics.json', false,
+    {Accept:'application/vnd.github.raw+json'})
+    .catch(() => load('https://raw.githubusercontent.com/' + repo + '/main/metrics.json', false));
+  Promise.any([load('metrics.json?v=4', true), current]).catch(() => {
     get('range').textContent = 'Data unavailable. Open Sources for the GitHub list.';
   });
 })();
