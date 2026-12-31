@@ -11,7 +11,7 @@
   const fields = {
     '#built-on': ['Built on My Work', 'Public repositories that credit me or use my work, ranked by GitHub stars.'],
     '#stars': ['Project stars', 'GitHub stars across the six repositories pinned on my profile.'],
-    '#downloads': ['Release downloads', 'GitHub release asset downloads across my six pinned repositories, including prereleases.'],
+    '#downloads': ['Total Downloads', 'Downloads of GitHub release assets across all my public repositories, including prereleases.'],
   };
   const mode = () => Object.hasOwn(fields, location.hash) ? location.hash : '#built-on';
   const text = (tag, value, cls) => {
@@ -27,17 +27,24 @@
     const community = current === '#built-on';
     const downloads = current === '#downloads';
     const key = downloads ? 'downloads' : 'stars';
-    const rows = [...(community ? data.community : data.projects)];
+    const totals = data.downloads;
+    const rows = [...(community ? data.community : downloads ? totals : data.projects)];
     rows.sort((a, b) => b[key] - a[key] || a.repo.localeCompare(b.repo, 'en'));
     for (const tab of tabs) {
       if (tab.hash === current) tab.setAttribute('aria-current', 'location');
       else tab.removeAttribute('aria-current');
       const total = tab.hash === '#built-on' ? data.community.length :
-        data.projects.reduce((n, item) => n + item[tab.hash.slice(1)], 0);
+        (tab.hash === '#downloads' ? totals : data.projects).reduce((n, item) => n + item[tab.hash.slice(1)], 0);
       tab.querySelector('strong').textContent = number(total);
     }
     get('impact-title').textContent = fields[current][0];
-    get('rank-note').textContent = fields[current][1];
+    section.querySelector('.section-head a').href = 'https://github.com/mihawk-99/mihawk-99/blob/main/' +
+      (community ? 'BUILT-ON.md' : 'metrics.json');
+    const releases = totals.reduce((sum, row) => sum + row.releases, 0);
+    get('rank-note').textContent = downloads
+      ? 'Asset downloads from all ' + number(releases) + ' published releases and prereleases across ' +
+        number(data.repositoryCount) + ' public repositories. Only projects with releases are listed.'
+      : fields[current][1];
     search.hidden = !community;
     const query = community ? search.value.trim().toLowerCase() : '';
     const matches = rows.map((item, index) => ({item, rank: index + 1}))
@@ -62,7 +69,7 @@
       value.setAttribute('aria-label', number(item[key]) + ' ' + key);
       value.insertAdjacentHTML('afterbegin', icon(downloads ? 'down' : 'star'));
       row.append(text('span', String(rank).padStart(2,'0'), 'rank-order'), link,
-                 text('span', item.language || item.name || '', 'language'), source, value);
+                 text('span', downloads ? number(item.releases) + (item.releases === 1 ? ' release' : ' releases') : item.language || item.name || '', 'language'), source, value);
       fragment.append(row);
     }
     list.replaceChildren(fragment);
@@ -96,7 +103,7 @@
     const response = await fetch(url, {credentials:'omit', referrerPolicy:'no-referrer'});
     if (!response.ok) throw Error('Metrics unavailable');
     const result = await response.json();
-    if (!result.community?.length || !result.projects?.length) throw Error('Empty metrics');
+    if (!result.community?.length || !result.projects?.length || !result.downloads?.length) throw Error('Empty metrics');
     if (fallback && data) return;
     local = fallback;
     data = result;
