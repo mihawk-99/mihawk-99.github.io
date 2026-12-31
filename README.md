@@ -16,3 +16,5 @@ Run `python3 -m http.server 4317 --bind 127.0.0.1` in this directory, then open 
 The browser requests public repository information and releases from the GitHub REST API. It caches successful results for one hour. Refresh bypasses the cache. The snapshot keeps the page usable offline and when the API is rate limited.
 
 The site respects reduced motion preferences. The Last Light plays only on request.
+
+The Community section reads the daily star ranking and per-project totals from the profile repository’s `metrics.json`. The local `metrics.json` is a fallback snapshot. The links `#built-on`, `#stars` and `#downloads` open the three views directly.

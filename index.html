@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="snapshot.js"></script>
     <script defer src="portfolio.js"></script>
+    <script defer src="impact.js"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -77,6 +78,7 @@
           <a href="#home" aria-current="location">Home</a>
           <a href="#projects">Projects</a>
           <a href="#releases">Releases</a>
+          <a href="#built-on">Community</a>
           <a href="#about">About</a>
         </nav>
         <div class="out">
@@ -156,6 +158,33 @@
         </div>
         <p class="status" role="status" id="status"></p>
         <div id="feed"></div>
+      </section>
+      <section id="built-on" class="wrap block" aria-labelledby="impact-title">
+        <span class="metric-anchor" id="stars"></span><span class="metric-anchor" id="downloads"></span>
+        <div class="section-head">
+          <h2 id="impact-title">Built on My Work</h2>
+          <a class="text-link" href="https://github.com/mihawk-99/mihawk-99/blob/main/BUILT-ON.md"
+            >Sources <svg aria-hidden="true"><use href="#ne" /></svg></a>
+        </div>
+        <div class="metrics" aria-label="GitHub metrics" role="group">
+          <a href="#stars"><svg aria-hidden="true"><use href="#star" /></svg>Project stars <strong></strong></a>
+          <a href="#downloads"><svg aria-hidden="true"><use href="#down" /></svg>Release downloads <strong></strong></a>
+          <a href="#built-on" aria-current="location"><img src="assets/mark.svg" alt="">Built on My Work <strong></strong></a>
+        </div>
+        <div class="rank-tools">
+          <p id="rank-note">Public repositories that credit me or use my work, ranked by GitHub stars.</p>
+          <input id="rank-search" type="search" placeholder="Search projects or authors" aria-label="Search projects or authors" />
+        </div>
+        <ol id="rankings" aria-label="Repositories"></ol>
+        <div class="rank-footer">
+          <span id="range" role="status"></span>
+          <div id="pages" hidden>
+            <button type="button" id="expand">Show all</button>
+            <button type="button" id="back" aria-label="Previous page">←</button>
+            <button type="button" id="forward" aria-label="Next page">→</button>
+          </div>
+        </div>
+        <noscript><a class="text-link" href="https://github.com/mihawk-99/mihawk-99/blob/main/BUILT-ON.md">View the full list on GitHub</a></noscript>
       </section>
       <section id="about" class="block" aria-labelledby="about-title">
         <div class="wrap">
