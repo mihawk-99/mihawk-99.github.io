@@ -116,7 +116,7 @@
     }, {once:true});
   }
   const live = 'https://raw.githubusercontent.com/mihawk-99/mihawk-99/main/metrics.json';
-  Promise.any([load('metrics.json', true), load(live, false)]).catch(() => {
+  Promise.any([load('metrics.json?v=2', true), load(live, false)]).catch(() => {
     get('range').textContent = 'Data unavailable. Open Sources for the GitHub list.';
   });
 })();
