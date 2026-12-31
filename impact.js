@@ -2,7 +2,8 @@
 (() => {
   const section = document.querySelector('#built-on');
   const get = (id) => section.querySelector('#' + id);
-  const tabs = [...section.querySelectorAll('.metrics a')];
+  const metrics = document.querySelectorAll('.metrics a');
+  const tabs = section.querySelectorAll('.rank-views a');
   const search = get('rank-search');
   const list = get('rankings');
   const number = (n) => n.toLocaleString('en-US');
@@ -12,6 +13,8 @@
     '#built-on': ['Built on My Work', 'Public repositories that credit me or use my work, ranked by GitHub stars.'],
     '#stars': ['Project stars', 'GitHub stars across the six repositories pinned on my profile.'],
     '#downloads': ['Total Downloads', 'Downloads of GitHub release assets across all my public repositories, including prereleases.'],
+    '#community-stars': ['Community stars', 'Total stars across projects that credit my work.'],
+    '#community-downloads': ['Community downloads', 'Total downloads across projects that credit my work.'],
   };
   const mode = () => Object.hasOwn(fields, location.hash) ? location.hash : '#built-on';
   const text = (tag, value, cls) => {
@@ -24,8 +27,8 @@
   function render() {
     if (!data) return;
     const current = mode();
-    const community = current === '#built-on';
-    const downloads = current === '#downloads';
+    const community = current === '#built-on' || current.startsWith('#community-');
+    const downloads = current.endsWith('downloads');
     const key = downloads ? 'downloads' : 'stars';
     const totals = data.downloads;
     const rows = [...(community ? data.community : downloads ? totals : data.projects)];
@@ -33,18 +36,36 @@
     for (const tab of tabs) {
       if (tab.hash === current) tab.setAttribute('aria-current', 'location');
       else tab.removeAttribute('aria-current');
-      const total = tab.hash === '#built-on' ? data.community.length :
-        (tab.hash === '#downloads' ? totals : data.projects).reduce((n, item) => n + item[tab.hash.slice(1)], 0);
-      tab.querySelector('strong').textContent = number(total);
+    }
+    const sum = (items, field) => items.reduce((n, row) => n + row[field], 0);
+    const values = {
+      '#stars': sum(data.projects, 'stars'),
+      '#downloads': sum(totals, 'downloads'),
+      '#built-on': data.community.length,
+      '#community-stars': sum(data.community, 'stars'),
+      '#community-downloads': sum(data.community, 'downloads'),
+    };
+    for (const metric of metrics) {
+      metric.querySelector('strong').textContent = number(values[metric.hash]);
     }
     get('impact-title').textContent = fields[current][0];
     section.querySelector('.section-head a').href = 'https://github.com/mihawk-99/mihawk-99/blob/main/' +
-      (community ? 'BUILT-ON.md' : 'metrics.json');
-    const releases = totals.reduce((sum, row) => sum + row.releases, 0);
-    get('rank-note').textContent = downloads
-      ? 'Asset downloads from all ' + number(releases) + ' published releases and prereleases across ' +
-        number(data.repositoryCount) + ' public repositories. Only projects with releases are listed.'
-      : fields[current][1];
+      (current === '#built-on' ? 'BUILT-ON.md' : 'metrics.json');
+    const releases = downloads ? sum(rows, 'releases') : 0;
+    let note = fields[current][1];
+    if (current === '#downloads') {
+      note = number(values[current]) + ' asset downloads from ' + number(releases) +
+        ' published releases and prereleases across ' + number(data.repositoryCount) +
+        ' public repositories. Only projects with releases are listed.';
+    } else if (current === '#community-downloads') {
+      note = number(values[current]) + ' total downloads across projects that credit my work. ' +
+        'Includes all GitHub release assets from ' + number(releases) + ' releases and prereleases in ' +
+        number(rows.filter(row => row.releases).length) + ' repositories, even for other platforms or earlier versions.';
+    } else if (current === '#community-stars') {
+      note = number(values[current]) + ' stars across ' + number(rows.length) +
+        ' public repositories that credit my work. Each star belongs to the project that earned it.';
+    }
+    get('rank-note').textContent = note;
     search.hidden = !community;
     const query = community ? search.value.trim().toLowerCase() : '';
     const matches = rows.map((item, index) => ({item, rank: index + 1}))
@@ -61,8 +82,8 @@
       const link = text('a', '', 'repo-link');
       link.href = url;
       link.append(text('span', owner + ' / '), text('strong', name));
-      const source = text('a', community ? 'Source' : downloads ? 'Releases' : 'Stargazers', 'text-link');
-      source.href = community ? url + '/blob/' + item.evidence : url + (downloads ? '/releases' : '/stargazers');
+      const source = text('a', downloads ? 'Releases' : current === '#built-on' ? 'Source' : 'Stargazers', 'text-link');
+      source.href = current === '#built-on' ? url + '/blob/' + item.evidence : url + (downloads ? '/releases' : '/stargazers');
       source.setAttribute('aria-label', source.textContent + ' for ' + repo);
       source.insertAdjacentHTML('beforeend', icon('ne'));
       const value = text('span', number(item[key]), 'rank-value');
@@ -104,6 +125,9 @@
     if (!response.ok) throw Error('Metrics unavailable');
     const result = await response.json();
     if (!result.community?.length || !result.projects?.length || !result.downloads?.length) throw Error('Empty metrics');
+    if (!result.community.every(row => Number.isSafeInteger(row.downloads) && Number.isSafeInteger(row.releases))) {
+      throw Error('Incomplete community data');
+    }
     if (fallback && data) return;
     local = fallback;
     data = result;
@@ -115,8 +139,8 @@
       if (Object.hasOwn(fields, location.hash)) section.scrollIntoView({block:'start',behavior:'instant'});
     }, {once:true});
   }
-  const live = 'https://raw.githubusercontent.com/mihawk-99/mihawk-99/main/metrics.json';
-  Promise.any([load('metrics.json?v=2', true), load(live, false)]).catch(() => {
+  const live = 'https://raw.githubusercontent.com/mihawk-99/mihawk-99/main/metrics.json?v=3';
+  Promise.any([load('metrics.json?v=3', true), load(live, false)]).catch(() => {
     get('range').textContent = 'Data unavailable. Open Sources for the GitHub list.';
   });
 })();

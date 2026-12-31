@@ -18,10 +18,10 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=3" />
     <script defer src="snapshot.js"></script>
     <script defer src="portfolio.js"></script>
-    <script defer src="impact.js?v=2"></script>
+    <script defer src="impact.js?v=3"></script>
   </head>
   <body>
     <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -129,6 +129,25 @@
         </div>
       </section>
       <section class="wrap block projects" id="projects" aria-labelledby="featured">
+        <div class="metrics" aria-label="GitHub metrics" role="group">
+          <a href="#stars">
+            <strong>…</strong><span><svg aria-hidden="true"><use href="#star" /></svg>Project stars</span>
+          </a>
+          <a href="#downloads">
+            <strong>…</strong><span><svg aria-hidden="true"><use href="#down" /></svg>Total Downloads</span>
+          </a>
+          <a href="#built-on">
+            <strong>…</strong><span><img src="assets/mark.svg" alt="">Built on My Work</span>
+          </a>
+          <a href="#community-stars">
+            <strong>…</strong><span><svg aria-hidden="true"><use href="#star" /></svg>Total stars</span>
+            <small>across projects that credit my work</small>
+          </a>
+          <a href="#community-downloads">
+            <strong>…</strong><span><svg aria-hidden="true"><use href="#down" /></svg>Total downloads</span>
+            <small>across projects that credit my work</small>
+          </a>
+        </div>
         <div class="section-head">
           <h2 id="featured">Featured projects</h2>
           <a class="text-link" href="https://github.com/mihawk-99?tab=repositories"
@@ -161,15 +180,18 @@
       </section>
       <section id="built-on" class="wrap block" aria-labelledby="impact-title">
         <span class="metric-anchor" id="stars"></span><span class="metric-anchor" id="downloads"></span>
+        <span class="metric-anchor" id="community-stars"></span><span class="metric-anchor" id="community-downloads"></span>
         <div class="section-head">
           <h2 id="impact-title">Built on My Work</h2>
           <a class="text-link" href="https://github.com/mihawk-99/mihawk-99/blob/main/BUILT-ON.md"
             >Sources <svg aria-hidden="true"><use href="#ne" /></svg></a>
         </div>
-        <div class="metrics" aria-label="GitHub metrics" role="group">
-          <a href="#stars"><svg aria-hidden="true"><use href="#star" /></svg>Project stars <strong></strong></a>
-          <a href="#downloads"><svg aria-hidden="true"><use href="#down" /></svg>Total Downloads <strong></strong></a>
-          <a href="#built-on" aria-current="location"><img src="assets/mark.svg" alt="">Built on My Work <strong></strong></a>
+        <div class="rank-views" role="group" aria-label="Choose a breakdown">
+          <a href="#stars">Project stars</a>
+          <a href="#downloads">My downloads</a>
+          <a href="#built-on" aria-current="location">Built on My Work</a>
+          <a href="#community-stars">Community stars</a>
+          <a href="#community-downloads">Community downloads</a>
         </div>
         <div class="rank-tools">
           <p id="rank-note">Public repositories that credit me or use my work, ranked by GitHub stars.</p>

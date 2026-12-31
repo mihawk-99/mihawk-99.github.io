@@ -17,4 +17,4 @@ The browser requests public repository information and releases from the GitHub 
 
 The site respects reduced motion preferences. The Last Light plays only on request.
 
-The Community section reads the daily star ranking and per-project totals from the profile repository’s `metrics.json`. The local `metrics.json` is a fallback snapshot. The links `#built-on`, `#stars` and `#downloads` open the three views directly.
+The Community section reads the daily star ranking and per-project totals from the profile repository’s `metrics.json`. The local `metrics.json` is a fallback snapshot. The five metrics above Featured projects link to `#stars`, `#downloads`, `#built-on`, `#community-stars` and `#community-downloads`. Community totals include the entire release history of each listed repository.
